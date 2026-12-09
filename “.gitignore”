@@ -1,0 +1,4 @@
+git rm -r --cached _pycache_
+git add .
+git commit -m "ignore pycache"
+git push
