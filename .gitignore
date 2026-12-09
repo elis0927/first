@@ -1,2 +1,2 @@
- pycache/
- *.pyc
+_pycache_/ 
+*.pyc 
