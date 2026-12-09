@@ -22,3 +22,11 @@ timeout=10)
 	body = r.json()
 	assert body["json"]["user"] == "elis"
 	assert body["form"] == {}
+
+def test_session_cookie():
+	s = requests.session()
+	s.get("https://httpbin.org/cookies/set?token=abc123", 
+timeout=10)
+	r = s.get("https://httpbin.org/cookies", 
+timeout=10)
+	assert r.json()["cookies"]["token"] == "abc123"
