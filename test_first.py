@@ -1,5 +1,7 @@
 import requests
 import pytest
+import json
+from pathlib import Path
 
 
 def test_hitokoto():
@@ -47,16 +49,17 @@ timeout=15)
 	assert page.status_code == 200
 	assert "tomsmith" in page.text
 
-@pytest.mark.parametrize("username,password,message",[
-    ("wrong", "SuperSecretPassword!", "Your username is invalid!"),
-    ("tomsmith", "wrong", "Your password is invalid!"),
-])
-def test_login_fails(username,password,message):
+
+DATA = json.loads((Path(__file__).parent / "data" /
+"login_fails.json").read_text(encoding="utf-8"))
+
+@pytest.mark.parametrize("case", DATA)
+def test_login_fails(case):
     s = requests.session()
     r = s.post("https://the-internet.herokuapp.com/authenticate",
-               data={"username": username, "password": password},
+               data={"username": case["username"], "password": case["password"]},
                timeout=15)
-    assert message in r.text
+    assert case["message"] in r.text
 
 
 

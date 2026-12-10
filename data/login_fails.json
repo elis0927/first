@@ -1,0 +1,7 @@
+[
+  {"username":  "wrong", "password":  "SuperSecretPassword!",
+  "message": "Your username is invalid!"},
+  {"username":  "tomsmith", "password":  "wrong", "message":
+          "Your password is invalid!"
+  }
+]
