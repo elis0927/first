@@ -14,6 +14,7 @@
 - test_secure.py：登录态下的鉴权用例
 - conftest.py：pytest fixture，提供已登录的 session
 - data/login_fails.json：登录失败用例数据
+-  test_httpbin.py：补充用例
 
 ## 运行
 
@@ -29,6 +30,7 @@
 - test_login_flow：登录成功跳转 /secure，页面包含欢迎语
 - test_login_fails：用户名错误、密码错误分别返回对应提示
 - test_secure_page、test_secure_area_title：登录态访问 /secure 的鉴权行为
+- test_httpbin.py：状态码、鉴权、重定向、超时、回显等接口用例
 
 ## 数据驱动
 
