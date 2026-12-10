@@ -30,3 +30,45 @@ timeout=10)
 	r = s.get("https://httpbin.org/cookies", 
 timeout=10)
 	assert r.json()["cookies"]["token"] == "abc123"
+
+def test_login_flow():
+	s = requests.session()
+	r = s.post("https://the-internet.herokuapp.com/authenticate",
+		data={"username": "tomsmith", "password":
+"SuperSecretPassword!"},
+		timeout=15)
+	assert r.status_code == 200
+	assert r.url.endswith("/secure")
+	assert "You logged into a secure area!" in r.text
+	page = s.get("https://the-internet.herokuapp.com/secure",
+timeout=15)
+	assert page.status_code == 200
+	assert "tomsmith" in page.text
+
+
+def test_login_bad_password():
+	s = requests.session()
+	r = s.post("https://the-internet.herokuapp.com/authenticate",
+		data={"username": "tomsmith", "password": "wrong"},
+		timeout=15)
+	assert "Your password is invalid!" in r.text
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
