@@ -1,4 +1,6 @@
 import requests
+import pytest
+
 
 def test_hitokoto():
 	r = requests.get("https://v1.hitokoto.cn/", params={"c": "i"},
@@ -45,20 +47,16 @@ timeout=15)
 	assert page.status_code == 200
 	assert "tomsmith" in page.text
 
-def test_login_bad_username():
-	s = requests.session()
-	r = s.post("https://the-internet.herokuapp.com/authenticate",
-		data={"username": "wrong", "password":
-"SuperSecretPassword!"},
-		timeout=15)
-	assert "Your username is invalid!" in r.text
-
-def test_login_bad_password():
-	s = requests.session()
-	r = s.post("https://the-internet.herokuapp.com/authenticate",
-		data={"username": "tomsmith", "password": "wrong"},
-		timeout=15)
-	assert "Your password is invalid!" in r.text
+@pytest.mark.parametrize("username,password,message",[
+    ("wrong", "SuperSecretPassword!", "Your username is invalid!"),
+    ("tomsmith", "wrong", "Your password is invalid!"),
+])
+def test_login_fails(username,password,message):
+    s = requests.session()
+    r = s.post("https://the-internet.herokuapp.com/authenticate",
+               data={"username": username, "password": password},
+               timeout=15)
+    assert message in r.text
 
 
 
