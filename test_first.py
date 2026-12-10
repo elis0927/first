@@ -45,6 +45,13 @@ timeout=15)
 	assert page.status_code == 200
 	assert "tomsmith" in page.text
 
+def test_login_bad_username():
+	s = requests.session()
+	r = s.post("https://the-internet.herokuapp.com/authenticate",
+		data={"username": "wrong", "password":
+"SuperSecretPassword!"},
+		timeout=15)
+	assert "Your username is invalid!" in r.text
 
 def test_login_bad_password():
 	s = requests.session()
@@ -52,6 +59,8 @@ def test_login_bad_password():
 		data={"username": "tomsmith", "password": "wrong"},
 		timeout=15)
 	assert "Your password is invalid!" in r.text
+
+
 
 
 
