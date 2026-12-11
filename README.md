@@ -1,3 +1,5 @@
+![ci](https://github.com/elis0927/first/actions/
+workflows/test.yml/badge.svg)
 # 接口自动化测试练习
 
 基于 Python requests + pytest 的接口自动化测试项目，覆盖公开 API 的正常、边界、异常、会话与登录态场景，测试数据与代码分离。
