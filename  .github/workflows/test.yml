@@ -1,0 +1,21 @@
+name: api tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requierments.txt
+      - run: pytest --html=report.html --self-contained-html
+      - uses: actions/upload-artfact@4
+        if: always()
+        with:
+          name: report
+          path: report.html
